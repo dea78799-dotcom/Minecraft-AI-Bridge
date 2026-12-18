@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/minecraft-ai-bridge/action-proposal.schema.json",
+  "title": "Minecraft AI Bridge Action Proposal",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["protocol_version", "message_id", "session_id", "sent_at", "type", "payload"],
+  "properties": {
+    "protocol_version": { "const": "0.1" },
+    "message_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "session_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "sent_at": { "type": "string", "format": "date-time" },
+    "type": { "const": "action_proposal" },
+    "payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["proposal_id", "action", "requires_confirmation"],
+      "properties": {
+        "proposal_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "action": { "type": "string", "enum": ["look_at", "move_to_safe_position", "interact_with_block", "stop"] },
+        "parameters": { "type": "object" },
+        "requires_confirmation": { "type": "boolean" }
+      }
+    }
+  }
+}
