@@ -70,13 +70,19 @@ Important rejection statuses:
 
 Sessions are held in memory, expire after 30 minutes of inactivity, and are lost when the service restarts. This is intentional for the first local milestone.
 
+## Node.js sender client
+
+`bridge-service/client.mjs` provides `postObservation()` for a trusted Node.js process that needs to submit an observation to this service. It requires an explicit endpoint and token, enforces HTTP/HTTPS, limits request size, and applies a bounded timeout.
+
+This is a Node.js client, not a Bedrock Script API adapter. Do not put the bearer token in Behavior Pack source. See [the transport decision](TRANSPORT.md) before attempting BDS integration.
+
 ## Tests
 
 ```sh
 npm test
 ```
 
-The tests use Node's built-in test runner and an ephemeral loopback port. They do not require Minecraft or a running BDS instance.
+The tests use Node's built-in test runner and an ephemeral loopback port. They verify the HTTP service and the Node.js sender end-to-end. They do not require Minecraft or a running BDS instance.
 
 ## Integration boundary
 
