@@ -20,7 +20,7 @@ See [Behavior Pack setup and verification](docs/BEHAVIOR-PACK.md).
 
 A local Node.js 22 service is available at `POST /v1/observations`. It authenticates requests, validates the observation envelope and payload, rejects duplicate message IDs, bounds request size, applies per-session rate limits, and expires inactive in-memory sessions.
 
-A Node.js sender client now submits observations to the service. End-to-end tests exercise that client against a running local service. This does not yet connect Minecraft to the service.
+A Node.js sender client submits observations to the service. End-to-end tests exercise that client against a running local service. This does not yet connect Minecraft to the service.
 
 See [Bridge Service setup and API](docs/BRIDGE-SERVICE.md).
 
@@ -54,7 +54,7 @@ AI Engine
 Policy and Action Controller
 ```
 
-**Platform limitation:** `@minecraft/server-net` is documented as BDS-only and does not run on the Android game client or Realms. It is also documented as pre-release. The project will not add it blindly to the existing 1.20.0 Script API baseline. See [the transport decision](docs/TRANSPORT.md).
+**Platform limitation:** `@minecraft/server-net` is documented as BDS-only and does not run on the Android game client or Realms. It is pre-release. The baseline pack does not include it. A separate design-only preview profile records the currently documented API pins and security requirements; it is not yet installable or runtime-tested. See [BDS preview profile](profiles/bds-preview-1.27/README.md) and [transport decision](docs/TRANSPORT.md).
 
 The project uses documented APIs only. It will not inject into the Minecraft app, read private process memory, or depend on undocumented packets.
 
@@ -62,6 +62,7 @@ The project uses documented APIs only. It will not inject into the Minecraft app
 
 - `behavior_pack/` — read-only Bedrock observer
 - `bridge-service/` — authenticated local HTTP service, sender client, and tests
+- `profiles/bds-preview-1.27/` — design-only BDS preview transport profile
 - `docs/ARCHITECTURE.md` — components and data flow
 - `docs/BEHAVIOR-PACK.md` — observer installation and verification
 - `docs/BRIDGE-SERVICE.md` — local bridge setup and API
@@ -71,7 +72,6 @@ The project uses documented APIs only. It will not inject into the Minecraft app
 - `docs/SECURITY.md` — trust boundaries and controls
 - `schemas/` — JSON message schemas
 - `tools/validate_pack.py` — static pack checks
-- `.github/ISSUE_TEMPLATE/` — issue forms
 
 ## Development status
 
@@ -81,6 +81,7 @@ The project uses documented APIs only. It will not inject into the Minecraft app
 | Read-only BDS observer | Prototype; runtime not yet tested |
 | Local observation bridge | Implemented; CI tested |
 | Node.js sender client | Implemented; end-to-end CI tested on loopback |
+| BDS preview transport profile | Design-only; not installable |
 | Behavior Pack to bridge transport | Not implemented |
 | AI provider adapter | Not implemented |
 | Policy engine | Not implemented |
@@ -90,8 +91,8 @@ The project uses documented APIs only. It will not inject into the Minecraft app
 ## Roadmap
 
 1. Verify the observer on a disposable BDS test world.
-2. Add repeatable pack validation and compatibility CI.
-3. Complete a version-specific, securely authenticated BDS transport.
+2. Resolve an exact BDS preview build and all peer API versions.
+3. Implement and test the separate BDS transport profile.
 4. Connect BDS observations to the service using a supported transport.
 5. Add configurable autonomy and a reliable stop mechanism.
 6. Add approval flow and bounded action execution.
