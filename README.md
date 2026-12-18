@@ -2,7 +2,7 @@
 
 An open-source bridge for AI-assisted Minecraft Bedrock gameplay.
 
-> **Status:** Early development. The repository contains a read-only Behavior Pack observer prototype, a local observation bridge service, and a tested Node.js sender client. The Behavior Pack and service are not connected yet; no AI connection or autonomous gameplay implementation exists.
+> **Status:** Early development. The repository contains a read-only Behavior Pack observer prototype, a local observation bridge service, a tested Node.js sender client, and a mocked BDS transport contract harness. The Behavior Pack and service are not connected yet; no AI connection or autonomous gameplay implementation exists.
 >
 > **Compatibility:** Minecraft Bedrock 1.20+ is the long-term target. No version is considered supported until its exact BDS and Script API versions pass documented tests.
 
@@ -23,6 +23,12 @@ A local Node.js 22 service is available at `POST /v1/observations`. It authentic
 A Node.js sender client submits observations to the service. End-to-end tests exercise that client against a running local service. This does not yet connect Minecraft to the service.
 
 See [Bridge Service setup and API](docs/BRIDGE-SERVICE.md).
+
+### BDS transport contract harness
+
+A mocked, runtime-neutral harness tests the future transport security contract: secret-provider lookup, HTTPS-only endpoints, hostname allowlisting, bounded payloads, timeouts, bounded transient retries, and fail-closed behavior.
+
+It does not import Minecraft Script APIs or claim to test BDS. See [BDS transport testing](docs/BDS-TRANSPORT-TESTING.md).
 
 ## Autonomy levels (planned)
 
@@ -61,13 +67,14 @@ The project uses documented APIs only. It will not inject into the Minecraft app
 ## Repository layout
 
 - `behavior_pack/` — read-only Bedrock observer
-- `bridge-service/` — authenticated local HTTP service, sender client, and tests
+- `bridge-service/` — authenticated local HTTP service, sender client, contract harness, and tests
 - `profiles/bds-preview-1.27/` — design-only BDS preview transport profile
 - `docs/ARCHITECTURE.md` — components and data flow
 - `docs/BEHAVIOR-PACK.md` — observer installation and verification
 - `docs/BRIDGE-SERVICE.md` — local bridge setup and API
 - `docs/COMPATIBILITY.md` — version support policy
 - `docs/TRANSPORT.md` — BDS transport compatibility decision
+- `docs/BDS-TRANSPORT-TESTING.md` — mocked contract test boundary
 - `docs/PROTOCOL.md` — message format and reliability
 - `docs/SECURITY.md` — trust boundaries and controls
 - `schemas/` — JSON message schemas
@@ -81,12 +88,13 @@ The project uses documented APIs only. It will not inject into the Minecraft app
 | Read-only BDS observer | Prototype; runtime not yet tested |
 | Local observation bridge | Implemented; CI tested |
 | Node.js sender client | Implemented; end-to-end CI tested on loopback |
+| BDS transport contract harness | Mocked policy tests; CI tested |
 | BDS preview transport profile | Design-only; not installable |
 | Behavior Pack to bridge transport | Not implemented |
 | AI provider adapter | Not implemented |
 | Policy engine | Not implemented |
 | Action controller | Not implemented |
-| Compatibility tests | Static checks only; no in-game runtime verification |
+| Compatibility tests | Static and mocked tests only; no in-game runtime verification |
 
 ## Roadmap
 
