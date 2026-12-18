@@ -1,0 +1,37 @@
+name: Bug report
+description: Report a reproducible problem
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: input
+    id: bedrock_version
+    attributes:
+      label: Minecraft Bedrock version
+      placeholder: "Exact version"
+    validations:
+      required: true
+  - type: input
+    id: bds_version
+    attributes:
+      label: Bedrock Dedicated Server version
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Privacy check
+      options:
+        - label: I removed tokens, passwords, private addresses, and personal data.
+          required: true
