@@ -1,0 +1,30 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Minecraft AI Bridge - Observer",
+    "description": "Server-side, read-only observation prototype.",
+    "uuid": "f7d4081b-7365-4080-8f99-4ec1b8c15e1d",
+    "version": [0, 1, 0],
+    "min_engine_version": [1, 20, 0]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "d5c9ff0f-580a-4b8a-a1a8-39d02eb9e2b6",
+      "version": [0, 1, 0]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "entry": "scripts/main.js",
+      "uuid": "79d24a6c-d85a-4947-abc0-55559956e7d1",
+      "version": [0, 1, 0]
+    }
+  ],
+  "dependencies": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "1.2.0"
+    }
+  ]
+}
