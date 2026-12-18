@@ -1,0 +1,53 @@
+{
+  "profile_id": "bds-net-preview-1.27",
+  "schema_version": 1,
+  "status": "design-only",
+  "installable": false,
+  "runtime": "bedrock_dedicated_server_only",
+  "target": {
+    "minecraft_version": "1.27.0-preview",
+    "bds_build": null
+  },
+  "modules": [
+    {
+      "name": "@minecraft/server-net",
+      "version": "1.0.0-beta.1.27.0-preview.20",
+      "status": "pinned_from_primary_microsoft_reference"
+    },
+    {
+      "name": "@minecraft/server-admin",
+      "version": "1.0.0-beta.1.27.0-preview.20",
+      "status": "pinned_from_primary_microsoft_reference"
+    },
+    {
+      "name": "@minecraft/server",
+      "version": null,
+      "status": "unresolved_peer_dependency"
+    },
+    {
+      "name": "@minecraft/common",
+      "version": null,
+      "status": "unresolved_peer_dependency"
+    }
+  ],
+  "entry_criteria": [
+    "select_exact_bds_build",
+    "resolve_all_peer_module_versions",
+    "verify_server_secret_configuration",
+    "verify_https_and_destination_restrictions",
+    "run_disposable_bds_integration_test"
+  ],
+  "security": {
+    "credential_source": "BDS ServerSecrets",
+    "credential_in_source_code": false,
+    "transport": "HTTPS",
+    "destination_policy": "explicit_allowlist",
+    "retries": "bounded",
+    "gameplay_on_transport_failure": "no_action"
+  },
+  "references": [
+    "https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server-net/minecraft-server-net",
+    "https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server-admin/minecraft-server-admin",
+    "https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server-admin/serversecrets"
+  ]
+}
