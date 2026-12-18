@@ -25,5 +25,9 @@ jobs:
           node-version: "22"
       - name: Validate pack metadata and schemas
         run: python tools/validate_pack.py
-      - name: Check JavaScript syntax
+      - name: Check Behavior Pack JavaScript syntax
         run: node --input-type=module --check < behavior_pack/scripts/main.js
+      - name: Check bridge service JavaScript syntax
+        run: node --check bridge-service/server.mjs
+      - name: Run bridge service tests
+        run: npm test
