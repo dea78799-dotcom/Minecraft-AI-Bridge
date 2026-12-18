@@ -2,7 +2,7 @@
 
 An open-source bridge for AI-assisted Minecraft Bedrock gameplay.
 
-> **Status:** Early development. The repository contains a read-only Behavior Pack observer prototype, a local observation bridge service, a tested Node.js sender client, and a mocked BDS transport contract harness. The Behavior Pack and service are not connected yet; no AI connection or autonomous gameplay implementation exists.
+> **Status:** Early development. The repository contains a read-only Behavior Pack observer prototype, a local observation bridge service, a tested Node.js sender client, and a mocked BDS transport contract harness, and a pure action-policy decision module. The Behavior Pack and service are not connected yet; no AI connection or autonomous gameplay implementation exists.
 >
 > **Compatibility:** Minecraft Bedrock 1.20+ is the long-term target. No version is considered supported until its exact BDS and Script API versions pass documented tests.
 
@@ -28,7 +28,7 @@ See [Bridge Service setup and API](docs/BRIDGE-SERVICE.md).
 
 A mocked, runtime-neutral harness tests the future transport security contract: secret-provider lookup, HTTPS-only endpoints, hostname allowlisting, bounded payloads, timeouts, bounded transient retries, and fail-closed behavior.
 
-It does not import Minecraft Script APIs or claim to test BDS. See [BDS transport testing](docs/BDS-TRANSPORT-TESTING.md).
+It does not import Minecraft Script APIs or claim to test BDS. See [BDS transport testing](docs/BDS-TRANSPORT-TESTING.md).\n\n### Action policy engine\n\nA pure decision module validates AI proposals against autonomy levels, freshness limits, strict parameter shapes, and bounded action distances. Block interactions always require player approval. It does not execute Minecraft actions. See [Action policy engine](docs/POLICY-ENGINE.md).
 
 ## Autonomy levels (planned)
 
@@ -88,11 +88,11 @@ The project uses documented APIs only. It will not inject into the Minecraft app
 | Read-only BDS observer | Prototype; runtime not yet tested |
 | Local observation bridge | Implemented; CI tested |
 | Node.js sender client | Implemented; end-to-end CI tested on loopback |
-| BDS transport contract harness | Mocked policy tests; CI tested |
+| BDS transport contract harness | Mocked policy tests; CI tested |\n| Action policy engine | Implemented; synthetic unit tests |
 | BDS preview transport profile | Design-only; not installable |
 | Behavior Pack to bridge transport | Not implemented |
 | AI provider adapter | Not implemented |
-| Policy engine | Not implemented |
+| Policy engine | Implemented; synthetic unit tests |
 | Action controller | Not implemented |
 | Compatibility tests | Static and mocked tests only; no in-game runtime verification |
 
