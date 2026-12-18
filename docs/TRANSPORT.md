@@ -1,32 +1,41 @@
 # BDS transport decision
 
-**Status:** Integration design; no in-game transport is enabled yet.
+**Status:** Separate preview profile documented; no in-game transport is enabled.
 
 ## Current boundary
 
-The Behavior Pack observer remains on the `@minecraft/server` 1.2.0 baseline and writes observations to the BDS script log. The Node.js Bridge Service accepts authenticated HTTP observations. The Node.js sender client has an end-to-end test against that service, but it is not a Minecraft Script API module.
+The baseline Behavior Pack observer remains on `@minecraft/server` 1.2.0 and writes observations to the BDS script log. The Node.js Bridge Service accepts authenticated HTTP observations. The Node.js sender client has an end-to-end test against that service, but it is not a Minecraft Script API module.
 
-## Why server-net is not enabled in the baseline pack
+## Why the baseline remains unchanged
 
-Microsoft documents `@minecraft/server-net` as BDS-only: it does not run in the Minecraft client or Realms. Microsoft also labels the module pre-release and its current manifest example is a preview-version dependency. The project must not silently add that dependency to the existing 1.20.0 / `@minecraft/server` 1.2.0 compatibility baseline.
+Microsoft documents `@minecraft/server-net` as BDS-only: it does not run in the Minecraft client or Realms. The module is pre-release. Microsoft also documents `@minecraft/server-admin` as pre-release and BDS-only. Its `ServerSecrets` API can provide secret placeholders from BDS configuration, but that capability must be verified on the exact target build.
 
-References:
+The baseline pack therefore does not acquire either dependency. See [the separate BDS preview 1.27 profile](../profiles/bds-preview-1.27/README.md).
 
-- [Microsoft: server-net module](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server-net/minecraft-server-net)
-- [Microsoft: Script Module Versioning](https://learn.microsoft.com/en-us/minecraft/creator/documents/scripting/versioning)
+## Preview profile decision
 
-## Required design for a future native BDS transport
+The current primary Microsoft module reference lists `@minecraft/server-net` version `1.0.0-beta.1.27.0-preview.20`. The `@minecraft/server-admin` reference lists the same version. An experimental documentation view surfaced a later preview suffix, so the project records the primary-reference pin but does not treat it as a verified BDS release matrix.
 
-Before enabling a Script API network adapter:
+The peer versions of `@minecraft/server` and `@minecraft/common` must be resolved against an exact BDS build before a manifest or runtime adapter is created. No guessed dependency versions will be committed.
 
-1. Create a separately versioned BDS transport profile with an exact tested Minecraft/BDS and Script API matrix.
-2. Confirm the exact `@minecraft/server-net` and peer dependency versions from the target release.
-3. Keep credentials out of JavaScript source and distributable pack files. A token embedded in a Behavior Pack is extractable and is not a secret.
-4. Use an approved secret-storage mechanism supported by the exact target BDS release, or use a local sidecar with a separately secured channel.
-5. Restrict outbound destinations and keep the bridge bound to a trusted interface. Do not expose the development service publicly.
-6. Add request timeout, bounded queueing, retry rules, duplicate handling, and explicit failure behavior.
-7. Verify on a disposable BDS world before declaring the profile supported.
+## Security requirements
+
+- Store credentials in BDS server secrets; never embed tokens in pack files or source control.
+- Send the credential only as the Bridge Service's expected Bearer authorization over HTTPS.
+- Verify that `SecretString` is accepted by the exact `HttpHeader` implementation before relying on it.
+- Use an explicit trusted destination and bounded request behavior.
+- Do not expose the development bridge publicly or accept destinations from untrusted input.
+- A transport failure must not trigger gameplay actions.
+
+## Entry criteria
+
+1. Select an exact BDS preview binary/build.
+2. Pin every Script API peer dependency for that build.
+3. Verify BDS secret configuration and HTTP destination/TLS behavior.
+4. Implement the adapter in a separate profile and manifest.
+5. Test missing credentials, endpoint rejection, timeout, response errors, and bounded retry behavior.
+6. Run a disposable BDS integration test before marking the profile supported.
 
 ## Current tested boundary
 
-The automated Node.js tests exercise the Bridge Service and its Node.js HTTP sender on loopback. They do not execute inside Minecraft, do not prove `@minecraft/server-net` compatibility, and do not establish in-game connectivity.
+Automated Node.js tests exercise the Bridge Service and its Node.js HTTP sender on loopback. They do not execute inside Minecraft, prove Script API compatibility, or establish in-game connectivity. The preview profile is documentation-only.
