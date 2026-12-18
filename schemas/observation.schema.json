@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/minecraft-ai-bridge/observation.schema.json",
+  "title": "Minecraft AI Bridge Observation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["protocol_version", "message_id", "session_id", "sent_at", "type", "payload"],
+  "properties": {
+    "protocol_version": { "const": "0.1" },
+    "message_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "session_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "sent_at": { "type": "string", "format": "date-time" },
+    "type": { "const": "observation" },
+    "payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dimension", "player_position", "nearby_entities"],
+      "properties": {
+        "dimension": { "type": "string", "maxLength": 64 },
+        "player_position": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["x", "y", "z"],
+          "properties": {
+            "x": { "type": "number" },
+            "y": { "type": "number" },
+            "z": { "type": "number" }
+          }
+        },
+        "nearby_entities": {
+          "type": "array",
+          "maxItems": 64,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["type_id", "distance"],
+            "properties": {
+              "type_id": { "type": "string", "maxLength": 128 },
+              "distance": { "type": "number", "minimum": 0 }
+            }
+          }
+        }
+      }
+    }
+  }
+}
