@@ -9,27 +9,32 @@ Minecraft Bedrock 1.20 and newer, subject to verification.
 Record all of the following:
 
 - Minecraft Bedrock version;
-- Bedrock Dedicated Server version;
+- Bedrock Dedicated Server version/build;
 - Behavior Pack manifest format;
-- exact `@minecraft/server` dependency;
+- exact Script API dependencies;
 - bridge protocol version;
 - smoke-test result;
 - known limitations.
 
 Do not use floating or guessed Script API dependencies. Pin the tested module version for each release.
 
-## Script API baseline
+## Baseline Script API
 
 Microsoft's version mapping associates `@minecraft/server` 1.2.0 with Minecraft 1.20.0. The observer prototype pins this baseline. It is not proof that every 1.20+ game/BDS release has been tested.
 
-Microsoft documents `@minecraft/server-net` as a pre-release module restricted to Bedrock Dedicated Server. It does not run in the Minecraft client or Realms. It must be evaluated as a separately versioned transport dependency rather than silently added to the current baseline. See [Transport decision](TRANSPORT.md).
+## Separate BDS network profile
+
+The `@minecraft/server-net` and `@minecraft/server-admin` modules are documented as pre-release and BDS-only. They are not enabled in the baseline Behavior Pack. A design-only preview profile records the currently documented 1.27 preview module versions, while leaving peer dependencies unresolved until an exact BDS build is selected.
+
+See [BDS preview transport profile](../profiles/bds-preview-1.27/README.md) and [transport decision](TRANSPORT.md).
 
 ## Support matrix
 
-| Minecraft Bedrock | BDS | Script API | Status |
-|---|---|---|---|
-| 1.20.x | Not runtime-tested | 1.2.0 baseline | Experimental |
-| 1.21.x | Not runtime-tested | 1.2.0 baseline | Unverified |
-| Newer | Not runtime-tested | Not yet verified | Unverified |
+| Target | Script API | Status |
+|---|---|---|
+| Bedrock 1.20.x | `@minecraft/server` 1.2.0 baseline | Experimental; BDS runtime untested |
+| Bedrock 1.21.x | Exact version not verified | Unverified |
+| BDS 1.27 preview transport | server-net/admin preview pins documented; peer versions unresolved | Design-only; not installable |
+| Newer | Not yet verified | Unverified |
 
 Do not mark a row Supported until repeatable tests pass on that exact release. Identify experimental APIs as experimental.
