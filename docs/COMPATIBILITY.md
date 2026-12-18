@@ -18,16 +18,16 @@ Record all of the following:
 
 Do not use floating or guessed Script API dependencies. Pin the tested module version for each release.
 
-## Compatibility adapter
+## Script API baseline
 
-Keep version-specific API usage inside the Minecraft adapter. The bridge protocol remains independent of Minecraft's internal API version.
+Microsoft's version mapping associates `@minecraft/server` 1.2.0 with Minecraft 1.20.0. The observer prototype pins this baseline. It is not proof that every 1.20+ game/BDS release has been tested.
 
 ## Support matrix
 
 | Minecraft Bedrock | BDS | Script API | Status |
 |---|---|---|---|
-| 1.20.x | Not verified | Not pinned | Planned |
-| 1.21.x | Not verified | Not pinned | Planned |
-| Newer | Not verified | Not pinned | Planned |
+| 1.20.x | Not runtime-tested | 1.2.0 baseline | Experimental |
+| 1.21.x | Not runtime-tested | 1.2.0 baseline | Unverified |
+| Newer | Not runtime-tested | Not yet verified | Unverified |
 
-Do not mark a row Supported until repeatable tests pass. Identify experimental APIs as experimental.
+Do not mark a row Supported until repeatable tests pass on that exact release. Identify experimental APIs as experimental.
