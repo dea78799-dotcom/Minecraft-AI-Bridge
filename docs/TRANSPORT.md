@@ -27,6 +27,14 @@ The peer versions of `@minecraft/server` and `@minecraft/common` must be resolve
 - Do not expose the development bridge publicly or accept destinations from untrusted input.
 - A transport failure must not trigger gameplay actions.
 
+## Contract test harness
+
+`bridge-service/bds-transport-contract.mjs` and its test file exercise the security and failure-handling contract with injected fake secret and HTTP providers. They check HTTPS and host allowlisting, secret lookup, payload bounds, timeouts, retry limits, and fail-closed behavior.
+
+These are mocked contract tests, not BDS integration tests. The injected secret provider is deliberately not presented as an implementation of `ServerSecrets`.
+
+See [BDS transport testing](BDS-TRANSPORT-TESTING.md).
+
 ## Entry criteria
 
 1. Select an exact BDS preview binary/build.
@@ -38,4 +46,4 @@ The peer versions of `@minecraft/server` and `@minecraft/common` must be resolve
 
 ## Current tested boundary
 
-Automated Node.js tests exercise the Bridge Service and its Node.js HTTP sender on loopback. They do not execute inside Minecraft, prove Script API compatibility, or establish in-game connectivity. The preview profile is documentation-only.
+Automated Node.js tests exercise the Bridge Service and its Node.js HTTP sender on loopback, plus the mocked BDS transport contract. They do not execute inside Minecraft, prove Script API compatibility, or establish in-game connectivity. The preview profile remains documentation-only.
