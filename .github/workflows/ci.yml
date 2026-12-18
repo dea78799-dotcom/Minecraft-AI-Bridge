@@ -34,6 +34,7 @@ jobs:
           node --check behavior_pack/scripts/main.js
           node --check bridge-service/server.mjs
           node --check bridge-service/client.mjs
+          node --check bridge-service/bds-transport-contract.mjs
 
-      - name: Run bridge service and sender tests
+      - name: Run bridge service, sender, and BDS contract tests
         run: npm test
