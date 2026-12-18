@@ -2,11 +2,13 @@
 
 An open-source bridge for AI-assisted Minecraft Bedrock gameplay.
 
-> **Status:** Early development. The repository contains a read-only Behavior Pack observer prototype, but no AI connection or autonomous gameplay implementation.
+> **Status:** Early development. The repository contains a read-only Behavior Pack observer prototype and a local observation bridge service. They are not connected yet; no AI connection or autonomous gameplay implementation exists.
 >
 > **Compatibility:** Minecraft Bedrock 1.20+ is the long-term target. No version is considered supported until its exact BDS and Script API versions pass documented tests.
 
-## Current milestone: Observer 0.1.0
+## Current milestones
+
+### Observer 0.1.0
 
 The Behavior Pack captures a bounded snapshot when a player spawns or respawns:
 
@@ -17,6 +19,14 @@ The Behavior Pack captures a bounded snapshot when a player spawns or respawns:
 Snapshots are written to the Bedrock Dedicated Server log. The prototype does not send network requests, read chat or inventory, modify the world, or control the player.
 
 See [Behavior Pack setup and verification](docs/BEHAVIOR-PACK.md).
+
+### Observation Bridge Service 0.2.0
+
+A local Node.js 22 service is now available at `POST /v1/observations`. It authenticates requests, validates the observation envelope and payload, rejects duplicate message IDs, bounds request size, applies per-session rate limits, and expires inactive in-memory sessions.
+
+The service has automated tests and binds to loopback by default. It is not connected to the Behavior Pack yet and does not invoke an AI or control Minecraft.
+
+See [Bridge Service setup and API](docs/BRIDGE-SERVICE.md).
 
 ## Autonomy levels (planned)
 
@@ -37,7 +47,7 @@ Android Bedrock client
         ▼
 Bedrock Dedicated Server
 Behavior Pack / Script API
-        │ authenticated messages (future)
+        │ authenticated messages (future integration)
         ▼
 AI Bridge service
         │ validated observations / proposals
@@ -55,8 +65,10 @@ The project uses documented APIs only. It will not inject into the Minecraft app
 ## Repository layout
 
 - `behavior_pack/` — read-only Bedrock observer
+- `bridge-service/` — authenticated local HTTP service and tests
 - `docs/ARCHITECTURE.md` — components and data flow
 - `docs/BEHAVIOR-PACK.md` — observer installation and verification
+- `docs/BRIDGE-SERVICE.md` — local bridge setup and API
 - `docs/COMPATIBILITY.md` — version support policy
 - `docs/PROTOCOL.md` — message format and reliability
 - `docs/SECURITY.md` — trust boundaries and controls
@@ -70,18 +82,19 @@ The project uses documented APIs only. It will not inject into the Minecraft app
 |---|---|
 | Architecture and protocol | Initial draft |
 | Read-only BDS observer | Prototype; runtime not yet tested |
-| Bridge service | Not implemented |
+| Local observation bridge | Implemented; CI tests pending |
+| Behavior Pack to bridge transport | Not implemented |
 | AI provider adapter | Not implemented |
 | Policy engine | Not implemented |
 | Action controller | Not implemented |
-| Compatibility tests | Static checks only |
+| Compatibility tests | Static checks only; no in-game runtime verification |
 
 ## Roadmap
 
 1. Verify the observer on a disposable BDS test world.
 2. Add repeatable pack validation and compatibility CI.
 3. Build and authenticate the bridge service.
-4. Add schema validation and deterministic tests.
+4. Connect BDS observations to the service using a supported transport.
 5. Add configurable autonomy and a reliable stop mechanism.
 6. Add approval flow and bounded action execution.
 7. Verify each supported Minecraft version.
