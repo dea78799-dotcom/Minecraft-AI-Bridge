@@ -26,7 +26,7 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Validate Behavior Pack metadata and schemas
+      - name: Validate Behavior Pack and BDS profile metadata
         run: python tools/validate_pack.py
 
       - name: Check JavaScript syntax
